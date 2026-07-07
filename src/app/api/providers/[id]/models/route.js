@@ -68,6 +68,22 @@ const createOpenAIModelsConfig = (url) => ({
   authPrefix: "Bearer ",
   parseResponse: parseOpenAIStyleModels
 });
+const parseNeuralwattModels = (data) =>
+  parseOpenAIStyleModels(data)
+    .map((m) => {
+      const id = m?.id || m?.model || m?.name;
+      if (!id) return null;
+      return {
+        ...m,
+        id,
+        name: m?.name || m?.displayName || m?.display_name || m?.metadata?.display_name || id,
+        contextLength: m?.contextLength || m?.context_length || m?.max_model_len || m?.metadata?.limits?.max_context_length,
+        capabilities: m?.capabilities || m?.metadata?.capabilities,
+        pricing: m?.pricing || m?.metadata?.pricing,
+        description: m?.description || m?.metadata?.description,
+      };
+    })
+    .filter(Boolean);
 
 const resolveQwenModelsUrl = (connection) => {
   const fallback = "https://portal.qwen.ai/v1/models";
@@ -250,6 +266,10 @@ const PROVIDER_MODELS_CONFIG = {
   nvidia: createOpenAIModelsConfig("https://integrate.api.nvidia.com/v1/models"),
   assemblyai: createOpenAIModelsConfig("https://api.assemblyai.com/v1/models"),
   "vercel-ai-gateway": createOpenAIModelsConfig("https://ai-gateway.vercel.sh/v1/models"),
+  neuralwatt: {
+    ...createOpenAIModelsConfig("https://api.neuralwatt.com/v1/models"),
+    parseResponse: parseNeuralwattModels,
+  },
   kimchi: {
     customResolver: async (connection) => {
       const result = await resolveKimchiModels({

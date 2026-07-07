@@ -133,6 +133,34 @@ export const PROVIDER_CAPABILITIES = {
     "deepseek-v4-flash":  { vision: true, reasoning: true, thinkingFormat: "openai", thinkingCanDisable: false, contextWindow: 1000000, maxOutput: 50000 },
     "deepseek-v3-2-volc": { reasoning: true, thinkingFormat: "openai", thinkingCanDisable: false, contextWindow: 96000, maxOutput: 32000 },
   },
+  // Neuralwatt Cloud — OpenAI-compatible gateway. Values from live
+  // /v1/models metadata (max_model_len used for both contextWindow and
+  // maxOutput: gateway reports max_output_tokens:null = no separate cap).
+  "neuralwatt": {
+    "glm-5.2": { reasoning: true, thinkingFormat: "openai", contextWindow: 1048560, maxOutput: 1048560 },
+    "glm-5.2-fast": { reasoning: false, thinkingFormat: "openai", contextWindow: 1048560, maxOutput: 1048560 },
+    "glm-5.2-short": { reasoning: true, thinkingFormat: "openai", contextWindow: 199984, maxOutput: 199984 },
+    "glm-5.2-short-fast": { reasoning: false, thinkingFormat: "openai", contextWindow: 199984, maxOutput: 199984 },
+    "qwen3.6-35b": { vision: true, reasoning: true, thinkingFormat: "openai", contextWindow: 131056, maxOutput: 131056 },
+    "qwen3.6-35b-fast": { vision: true, reasoning: false, thinkingFormat: "openai", contextWindow: 131056, maxOutput: 131056 },
+    "kimi-k2.6": { vision: true, reasoning: true, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "kimi-k2.6-fast": { vision: true, reasoning: false, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "qwen3.5-397b": { reasoning: true, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "qwen3.5-397b-fast": { reasoning: false, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "kimi-k2.7-code": { vision: true, reasoning: true, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    // Flex variants: pricing-only mode; capabilities identical to their base.
+    "glm-5.2-flex": { reasoning: true, thinkingFormat: "openai", contextWindow: 1048560, maxOutput: 1048560 },
+    "glm-5.2-fast-flex": { reasoning: false, thinkingFormat: "openai", contextWindow: 1048560, maxOutput: 1048560 },
+    "glm-5.2-short-flex": { reasoning: true, thinkingFormat: "openai", contextWindow: 199984, maxOutput: 199984 },
+    "glm-5.2-short-fast-flex": { reasoning: false, thinkingFormat: "openai", contextWindow: 199984, maxOutput: 199984 },
+    "qwen3.6-35b-flex": { vision: true, reasoning: true, thinkingFormat: "openai", contextWindow: 131056, maxOutput: 131056 },
+    "qwen3.6-35b-fast-flex": { vision: true, reasoning: false, thinkingFormat: "openai", contextWindow: 131056, maxOutput: 131056 },
+    "kimi-k2.6-flex": { vision: true, reasoning: true, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "kimi-k2.6-fast-flex": { vision: true, reasoning: false, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "qwen3.5-397b-flex": { reasoning: true, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "qwen3.5-397b-fast-flex": { reasoning: false, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+    "kimi-k2.7-code-flex": { vision: true, reasoning: true, thinkingFormat: "openai", contextWindow: 262128, maxOutput: 262128 },
+  },
 };
 
 /**

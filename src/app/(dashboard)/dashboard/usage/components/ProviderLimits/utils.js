@@ -451,6 +451,26 @@ export function parseQuotaData(provider, data) {
         }
         break;
 
+      case "neuralwatt":
+        // Energy-accounting only: kWh allowance is primary; USD shown for
+        // overage cap and per-key allowance. Forwards unit + remaining + the
+        // inOverage/blocked flags (the generic default drops these).
+        if (data.quotas) {
+          Object.entries(data.quotas).forEach(([name, quota]) => {
+            normalizedQuotas.push({
+              name,
+              used: quota.used || 0,
+              total: quota.total || 0,
+              remaining: quota.remaining,
+              resetAt: quota.resetAt || null,
+              unit: quota.unit,
+              ...(quota.inOverage != null && { inOverage: quota.inOverage }),
+              ...(quota.blocked != null && { blocked: quota.blocked }),
+            });
+          });
+        }
+        break;
+
       default:
         // Generic fallback for unknown providers
         if (data.quotas) {

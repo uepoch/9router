@@ -122,6 +122,31 @@ export const PROVIDER_PRICING = {
   gh: {
     "gpt-5.3-codex": { input: 1.75, output: 14.00, cached: 0.175, reasoning: 14.00, cache_creation: 1.75 },
   },
+  neuralwatt: {
+    "glm-5.2": { input: 1.45, output: 4.5, cached: 0.3625, reasoning: 4.5, cache_creation: 1.45 },
+    "glm-5.2-fast": { input: 1.45, output: 4.5, cached: 0.3625, reasoning: 4.5, cache_creation: 1.45 },
+    "glm-5.2-short": { input: 1.45, output: 4.5, cached: 0.3625, reasoning: 4.5, cache_creation: 1.45 },
+    "glm-5.2-short-fast": { input: 1.45, output: 4.5, cached: 0.3625, reasoning: 4.5, cache_creation: 1.45 },
+    "qwen3.6-35b": { input: 0.29, output: 1.15, cached: 0.0725, reasoning: 1.15, cache_creation: 0.29 },
+    "qwen3.6-35b-fast": { input: 0.29, output: 1.15, cached: 0.0725, reasoning: 1.15, cache_creation: 0.29 },
+    "kimi-k2.6": { input: 0.69, output: 3.22, cached: 0.1725, reasoning: 3.22, cache_creation: 0.69 },
+    "kimi-k2.6-fast": { input: 0.69, output: 3.22, cached: 0.1725, reasoning: 3.22, cache_creation: 0.69 },
+    "qwen3.5-397b": { input: 0.69, output: 4.14, cached: 0.1725, reasoning: 4.14, cache_creation: 0.69 },
+    "qwen3.5-397b-fast": { input: 0.69, output: 4.14, cached: 0.1725, reasoning: 4.14, cache_creation: 0.69 },
+    "kimi-k2.7-code": { input: 0.95, output: 4, cached: 0.2375, reasoning: 4, cache_creation: 0.95 },
+    // Flex variants: base rate × 0.7 (30% discount). Cache ratio stays 25%.
+    "glm-5.2-flex": { input: 1.015, output: 3.15, cached: 0.25375, reasoning: 3.15, cache_creation: 1.015 },
+    "glm-5.2-fast-flex": { input: 1.015, output: 3.15, cached: 0.25375, reasoning: 3.15, cache_creation: 1.015 },
+    "glm-5.2-short-flex": { input: 1.015, output: 3.15, cached: 0.25375, reasoning: 3.15, cache_creation: 1.015 },
+    "glm-5.2-short-fast-flex": { input: 1.015, output: 3.15, cached: 0.25375, reasoning: 3.15, cache_creation: 1.015 },
+    "qwen3.6-35b-flex": { input: 0.203, output: 0.805, cached: 0.05075, reasoning: 0.805, cache_creation: 0.203 },
+    "qwen3.6-35b-fast-flex": { input: 0.203, output: 0.805, cached: 0.05075, reasoning: 0.805, cache_creation: 0.203 },
+    "kimi-k2.6-flex": { input: 0.483, output: 2.254, cached: 0.12075, reasoning: 2.254, cache_creation: 0.483 },
+    "kimi-k2.6-fast-flex": { input: 0.483, output: 2.254, cached: 0.12075, reasoning: 2.254, cache_creation: 0.483 },
+    "qwen3.5-397b-flex": { input: 0.483, output: 2.898, cached: 0.12075, reasoning: 2.898, cache_creation: 0.483 },
+    "qwen3.5-397b-fast-flex": { input: 0.483, output: 2.898, cached: 0.12075, reasoning: 2.898, cache_creation: 0.483 },
+    "kimi-k2.7-code-flex": { input: 0.665, output: 2.8, cached: 0.16625, reasoning: 2.8, cache_creation: 0.665 },
+  },
 };
 
 /**

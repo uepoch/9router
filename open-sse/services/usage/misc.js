@@ -14,6 +14,8 @@ const GLM_QUOTA_URLS = {
 // Vercel AI Gateway credits endpoint
 // Returns { balance: "95.50", total_used: "4.50" } (USD as decimal strings).
 const VERCEL_AI_GATEWAY_CREDITS_URL = U("vercel-ai-gateway").url;
+// Neuralwatt quota endpoint (energy balance, subscription kWh, key allowance).
+const NEURALWATT_QUOTA_URL = U("neuralwatt").url;
 
 /**
  * Qwen Usage
@@ -203,6 +205,96 @@ export async function getVercelAiGatewayUsage(apiKey, proxyOptions = null) {
     };
   } catch (error) {
     return { message: `Vercel AI Gateway error: ${error.message}` };
+  }
+}
+
+/**
+ * Neuralwatt Usage
+ *
+ * GET /v1/quota returns balance, subscription (kWh allowance), per-key
+ * allowance, and overage cap. This view targets energy-accounting accounts:
+ * the primary metric is the subscription kWh allowance; USD is shown only for
+ * the overage cap and per-key allowance (PAYG credit balance is intentionally
+ * omitted). Token-priced accounts get a "not available" message.
+ */
+export async function getNeuralwattUsage(apiKey, proxyOptions = null) {
+  if (!apiKey) {
+    return { message: "Neuralwatt API key not available." };
+  }
+
+  try {
+    const response = await proxyAwareFetch(NEURALWATT_QUOTA_URL, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        Accept: "application/json",
+      },
+    }, proxyOptions);
+
+    if (response.status === 401 || response.status === 403) {
+      return { message: "Neuralwatt API key invalid or expired." };
+    }
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+      const trimmed = errorText ? `: ${errorText.slice(0, 200)}` : "";
+      return { message: `Neuralwatt quota API error (${response.status})${trimmed}` };
+    }
+
+    const data = await response.json();
+
+    // Quota view is energy-accounting only — token-priced accounts have no kWh allowance.
+    if (data?.balance?.accounting_method !== "energy") {
+      return { message: "Neuralwatt quota view is only available for energy-accounting accounts." };
+    }
+
+    const sub = data?.subscription;
+    const quotas = {};
+
+    // Primary metric: subscription kWh allowance (charged basis — flex counts at discount).
+    if (sub && typeof sub.kwh_included === "number") {
+      quotas["Subscription (kWh)"] = {
+        used: sub.kwh_used || 0,
+        total: sub.kwh_included,
+        remaining: sub.kwh_remaining,
+        resetAt: sub.current_period_end || null,
+        unit: "kWh",
+      };
+    }
+
+    // Overage spending cap (USD) — only when a finite cap is configured. The API
+    // exposes the cap and an in_overage flag but no per-overage spend amount.
+    const overageCap = data?.limits?.overage_limit_usd;
+    if (typeof overageCap === "number") {
+      quotas["Overage cap (USD)"] = {
+        used: 0,
+        total: overageCap,
+        remaining: overageCap,
+        resetAt: null,
+        unit: "USD",
+        inOverage: sub?.in_overage === true,
+      };
+    }
+
+    // Per-key spending allowance (USD) — only when the key has budget control.
+    const allowance = data?.key?.allowance;
+    if (allowance && typeof allowance.limit_usd === "number") {
+      quotas["Key allowance (USD)"] = {
+        used: allowance.spent_usd || 0,
+        total: allowance.limit_usd,
+        remaining: allowance.remaining_usd,
+        resetAt: null,
+        unit: "USD",
+        blocked: allowance.blocked === true,
+      };
+    }
+
+    return {
+      plan: sub?.plan ? `Energy (${sub.plan})` : "Energy",
+      quotas,
+    };
+  } catch (error) {
+    return { message: `Neuralwatt quota error: ${error.message}` };
   }
 }
 
